@@ -1,549 +1,1005 @@
-// ============================================
-// MV ADMISSIONS & CAREERS HUB
-// ============================================
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
-// WHATSAPP NUMBER
-const whatsappNumber = "919392953223";
-
-// ============================================
-// COLLEGE DIRECTORY DATA
-// NAAC grade is shown only where verified.
-// ============================================
-
-const colleges = [
-
-  // ANDHRA PRADESH
-
-  {
-    name: "KL University (Koneru Lakshmaiah Education Foundation)",
-    region: "Andhra Pradesh",
-    city: "Vaddeswaram, Guntur",
-    courses: "B.Tech: CSE and specialisations, ECE, EEE, Mechanical, Civil, Biotechnology and other technology programmes.",
-    grade: "A++"
-  },
-  {
-    name: "Vignan's Foundation for Science, Technology and Research (VFSTR)",
-    region: "Andhra Pradesh",
-    city: "Vadlamudi, Guntur",
-    courses: "B.Tech: CSE, IT, ECE, EEE, Mechanical, Civil, Biotechnology, Agricultural Engineering and other programmes.",
-    grade: "A+"
-  },
-  {
-    name: "GITAM Deemed University – Visakhapatnam Campus",
-    region: "Andhra Pradesh",
-    city: "Rushikonda, Visakhapatnam",
-    courses: "B.Tech: CSE, AI/ML, Data Science, ECE, EEE, Mechanical, Civil and other engineering programmes.",
-    grade: "A++"
-  },
-  {
-    name: "Velagapudi Ramakrishna Siddhartha Engineering College",
-    region: "Andhra Pradesh",
-    city: "Kanuru, Vijayawada",
-    courses: "B.Tech and postgraduate engineering programmes including CSE, ECE, EEE, Mechanical and Civil.",
-    grade: "Not verified"
-  },
-  {
-    name: "GMR Institute of Technology",
-    region: "Andhra Pradesh",
-    city: "Rajam, Srikakulam",
-    courses: "B.Tech: CSE, ECE, EEE, Mechanical, Civil, Chemical and other approved engineering branches.",
-    grade: "Not verified"
-  },
-  {
-    name: "Aditya University / Aditya Engineering Institutions",
-    region: "Andhra Pradesh",
-    city: "Surampalem, Kakinada",
-    courses: "Engineering programmes including CSE, IT, ECE, EEE, Mechanical, Civil and other technology branches.",
-    grade: "Not verified"
-  },
-  {
-    name: "Aditya Institute of Technology and Management (AITAM)",
-    region: "Andhra Pradesh",
-    city: "Tekkali, Srikakulam",
-    courses: "B.Tech: CSE, CSE specialisations, ECE, EEE, Mechanical, Civil and other approved branches.",
-    grade: "Not verified"
-  },
-  {
-    name: "Godavari Institute of Engineering and Technology / Godavari Global University",
-    region: "Andhra Pradesh",
-    city: "Rajamahendravaram",
-    courses: "B.Tech programmes across CSE, ECE, EEE, Mechanical, Civil and allied technology areas.",
-    grade: "Not verified"
-  },
-  {
-    name: "Madanapalle Institute of Technology and Science (MITS)",
-    region: "Andhra Pradesh",
-    city: "Madanapalle",
-    courses: "B.Tech: CSE and specialisations, IT, ECE, EEE, Mechanical, Civil and other approved branches.",
-    grade: "Not verified"
-  },
-  {
-    name: "Prasad V. Potluri Siddhartha Institute of Technology (PVPSIT)",
-    region: "Andhra Pradesh",
-    city: "Kanuru, Vijayawada",
-    courses: "B.Tech: CSE, AI/ML, Data Science, ECE, EEE, Mechanical, Civil and other approved branches.",
-    grade: "Not verified"
-  },
-  {
-    name: "Vignan's Institute of Information Technology (VIIT)",
-    region: "Andhra Pradesh",
-    city: "Duvvada, Visakhapatnam",
-    courses: "B.Tech: CSE, AI/ML, AI & Data Science, Cyber Security, IT, ECE, EEE, Mechanical and Civil.",
-    grade: "A+"
-  },
-  {
-    name: "Rajeev Gandhi Memorial College of Engineering and Technology (RGM)",
-    region: "Andhra Pradesh",
-    city: "Nandyal",
-    courses: "B.Tech and postgraduate engineering programmes across computing, electronics, electrical, mechanical and civil fields.",
-    grade: "Not verified"
-  },
-  {
-    name: "Sree Vidyanikethan Engineering College",
-    region: "Andhra Pradesh",
-    city: "Tirupati",
-    courses: "B.Tech programmes in engineering and technology disciplines.",
-    grade: "Not verified"
-  },
-  {
-    name: "G Pulla Reddy Engineering College",
-    region: "Andhra Pradesh",
-    city: "Kurnool",
-    courses: "B.Tech: CSE, ECE, EEE, Mechanical, Civil and other engineering branches.",
-    grade: "Not verified"
-  },
-  {
-    name: "SVCET – Sri Venkateswara College of Engineering and Technology",
-    region: "Andhra Pradesh",
-    city: "Chittoor",
-    courses: "B.Tech programmes in CSE, ECE, EEE, Mechanical, Civil and related branches.",
-    grade: "Not verified"
-  },
-  {
-    name: "Andhra Loyola Institute of Engineering and Technology",
-    region: "Andhra Pradesh",
-    city: "Vijayawada",
-    courses: "B.Tech programmes in CSE, ECE, EEE, Mechanical, Civil and other engineering branches.",
-    grade: "Not verified"
-  },
-  {
-    name: "QIS College of Engineering and Technology",
-    region: "Andhra Pradesh",
-    city: "Ongole",
-    courses: "B.Tech programmes in engineering and technology disciplines.",
-    grade: "Not verified"
-  },
-  {
-    name: "RISE Krishna Sai Prakasam Group of Institutions",
-    region: "Andhra Pradesh",
-    city: "Ongole",
-    courses: "Engineering and technology undergraduate programmes.",
-    grade: "Not verified"
-  },
-  {
-    name: "PACE Institute of Technology and Sciences",
-    region: "Andhra Pradesh",
-    city: "Ongole",
-    courses: "B.Tech programmes in engineering and technology disciplines.",
-    grade: "Not verified"
-  },
-
-  // TELANGANA
-
-  {
-    name: "Malla Reddy Deemed to be University",
-    region: "Telangana",
-    city: "Hyderabad",
-    courses: "B.Tech programmes, BBA, BCA, science, allied health and other undergraduate and postgraduate programmes.",
-    grade: "A++"
-  },
-
-  // KARNATAKA
-
-  {
-    name: "GITAM Deemed University – Bengaluru Campus",
-    region: "Karnataka",
-    city: "Bengaluru",
-    courses: "B.Tech and other university programmes. Course availability varies by campus and academic year.",
-    grade: "A++"
-  },
-
-  // CHENNAI REGION – TAMIL NADU
-
-  {
-    name: "SRM Institute of Science and Technology (SRMIST)",
-    region: "Tamil Nadu",
-    city: "Kattankulathur, Chennai Region",
-    courses: "B.Tech: CSE and specialisations, AI/ML, Data Science, Cyber Security, ECE, EEE, Mechanical, Civil, Biotechnology and other streams.",
-    grade: "A++"
-  },
-  {
-    name: "Saveetha Institute of Medical and Technical Sciences (SIMATS)",
-    region: "Tamil Nadu",
-    city: "Thandalam, Chennai Region",
-    courses: "B.E./B.Tech: CSE, IT, AI & Data Science, ECE, EEE, Mechanical, Civil, Biomedical, Biotechnology and related programmes.",
-    grade: "Not verified"
-  },
-  {
-    name: "Sathyabama Institute of Science and Technology",
-    region: "Tamil Nadu",
-    city: "Semmenchery, Chennai",
-    courses: "B.E./B.Tech: CSE, IT, AI & Data Science, ECE, EEE, Mechanical, Civil, Chemical, Biomedical and other specialisations.",
-    grade: "A++"
-  },
-  {
-    name: "Vel Tech Rangarajan Dr. Sagunthala R&D Institute",
-    region: "Tamil Nadu",
-    city: "Avadi, Chennai",
-    courses: "B.Tech: CSE, AI & ML, IT, ECE, EEE, Mechanical, Civil, Aeronautical and other technology programmes.",
-    grade: "A++"
-  },
-  {
-    name: "Hindustan Institute of Technology and Science (HITS)",
-    region: "Tamil Nadu",
-    city: "Padur, Kelambakkam",
-    courses: "B.Tech: Aerospace, Aeronautical, Automobile, CSE, IT, ECE, EEE, Mechanical, Civil, AI & Data Science and other branches.",
-    grade: "Not verified"
-  },
-  {
-    name: "Rajalakshmi Engineering College",
-    region: "Tamil Nadu",
-    city: "Thandalam, Chennai Region",
-    courses: "B.E./B.Tech: CSE, IT, ECE, EEE, Mechanical, Civil, AI & Data Science, AI & ML, Biotechnology, Chemical and Food Technology.",
-    grade: "Not verified"
-  },
-  {
-    name: "Chennai Institute of Technology (CIT)",
-    region: "Tamil Nadu",
-    city: "Kundrathur, Chennai",
-    courses: "B.E./B.Tech: CSE, computing specialisations, IT, ECE, EEE, Mechanical, Civil, Mechatronics and AI & Data Science.",
-    grade: "Not verified"
-  },
-  {
-    name: "B.S. Abdur Rahman Crescent Institute of Science and Technology",
-    region: "Tamil Nadu",
-    city: "Vandalur, Chennai",
-    courses: "B.Tech: CSE, IT, ECE, EEE, Mechanical, Civil, Chemical, Biotechnology, AI & Data Science and other programmes.",
-    grade: "Not verified"
-  },
-  {
-    name: "Vels Institute of Science, Technology and Advanced Studies (VISTAS)",
-    region: "Tamil Nadu",
-    city: "Pallavaram, Chennai",
-    courses: "B.Tech: CSE, IT, ECE, EEE, Mechanical, Civil, Biomedical, Biotechnology and other technology programmes.",
-    grade: "Not verified"
-  },
-  {
-    name: "Sri Sairam Engineering College",
-    region: "Tamil Nadu",
-    city: "West Tambaram, Chennai",
-    courses: "B.E./B.Tech: CSE, IT, AI & Data Science, ECE, EEE, EIE, Mechanical, Mechatronics, Civil and related programmes.",
-    grade: "Not verified"
-  },
-  {
-    name: "St. Joseph's College of Engineering",
-    region: "Tamil Nadu",
-    city: "Semmencherry, Chennai",
-    courses: "B.E./B.Tech: CSE, IT, ECE, EEE, Mechanical, Civil, AI & Data Science and other programmes.",
-    grade: "Not verified"
-  },
-  {
-    name: "Panimalar Engineering College",
-    region: "Tamil Nadu",
-    city: "Poonamallee, Chennai",
-    courses: "B.E./B.Tech: CSE, IT, ECE, EEE, Mechanical, Civil, AI & Data Science and related specialisations.",
-    grade: "Not verified"
-  },
-  {
-    name: "SRM Easwari Engineering College",
-    region: "Tamil Nadu",
-    city: "Ramapuram, Chennai",
-    courses: "B.E./B.Tech: CSE, IT, ECE, EEE, Mechanical, Civil and selected emerging specialisations.",
-    grade: "Not verified"
-  },
-  {
-    name: "KCG College of Technology",
-    region: "Tamil Nadu",
-    city: "Karapakkam, Chennai",
-    courses: "B.E./B.Tech: CSE, IT, ECE, EEE, Mechanical, Aeronautical, Automobile, Civil and other branches.",
-    grade: "Not verified"
-  },
-  {
-    name: "Aarupadai Veedu Institute of Technology (AVIT)",
-    region: "Tamil Nadu",
-    city: "Paiyanoor, Chennai Region",
-    courses: "B.E./B.Tech: CSE, IT, ECE, EEE, Mechanical, Civil, Biomedical and related programmes.",
-    grade: "Not verified"
-  },
-  {
-    name: "Loyola-ICAM College of Engineering and Technology (LICET)",
-    region: "Tamil Nadu",
-    city: "Nungambakkam, Chennai",
-    courses: "B.E.: CSE, ECE, EEE, Mechanical. B.Tech: Information Technology and other approved programmes.",
-    grade: "Not verified"
-  },
-  {
-    name: "S.A. Engineering College",
-    region: "Tamil Nadu",
-    city: "Thiruverkadu, Chennai",
-    courses: "B.E./B.Tech: CSE, IT, ECE, EEE, Mechanical, Civil, AI & Data Science and related branches.",
-    grade: "Not verified"
-  },
-  {
-    name: "Vel Tech High Tech Dr. Rangarajan Dr. Sakunthala Engineering College",
-    region: "Tamil Nadu",
-    city: "Avadi, Chennai",
-    courses: "B.E./B.Tech: CSE, CSE AI & ML, ECE, EEE, Mechanical, Civil, IT, Biotechnology and Chemical Engineering.",
-    grade: "Not verified"
-  },
-  {
-    name: "St. Joseph's Institute of Technology",
-    region: "Tamil Nadu",
-    city: "Semmencherry, Chennai",
-    courses: "B.E./B.Tech: CSE, IT, ECE, EEE, Mechanical, Civil, AI & Data Science and related branches.",
-    grade: "Not verified"
-  },
-  {
-    name: "Rajalakshmi Institute of Technology (RIT)",
-    region: "Tamil Nadu",
-    city: "Kuthambakkam, Chennai",
-    courses: "B.E./B.Tech: CSE, AI & ML, IT, ECE, EEE and other approved engineering specialisations.",
-    grade: "Not verified"
-  },
-
-  // SALEM REGION – TAMIL NADU
-
-  {
-    name: "Vinayaka Missions Health City / VMRF (DU), Salem Campus",
-    region: "Tamil Nadu",
-    city: "Ariyanoor, Salem",
-    courses: "Medicine, engineering, science, arts and constituent institution programmes.",
-    grade: "Not verified"
-  },
-  {
-    name: "Mahendra Engineering College",
-    region: "Tamil Nadu",
-    city: "Mahendhirapuri, Namakkal",
-    courses: "B.E.: Aeronautical, Agricultural, Civil, CSE, Cyber Security, EEE, ECE, Mechanical, Mechatronics. B.Tech: AI & Data Science, IT. PG: M.E., M.Tech Data Science, MBA, MCA.",
-    grade: "Not verified"
-  },
-  {
-    name: "Sona College of Technology",
-    region: "Tamil Nadu",
-    city: "Suramangalam, Salem",
-    courses: "B.E./B.Tech: AI & Data Science, Biomedical, Civil, CSE, EEE, ECE, Fashion Technology, IT, Mechanical and Mechatronics. PG: M.E./M.Tech.",
-    grade: "A"
-  },
-  {
-    name: "Sri Shanmugha College of Engineering and Technology",
-    region: "Tamil Nadu",
-    city: "Sankari, Salem District",
-    courses: "Engineering and Technology programmes; Pharmacy, Nursing, Medical Science and Allied Health Sciences divisions.",
-    grade: "Not verified"
-  },
-  {
-    name: "Annapoorana Engineering College",
-    region: "Tamil Nadu",
-    city: "Periyaseeragapadi, Salem",
-    courses: "B.E.: Automobile, Civil, CSE, ECE, EEE, Mechanical, IT, AI & Data Science and Biomedical. PG: CSE, Power Electronics, Structural Engineering, Industrial & Safety Engineering, Communication Systems.",
-    grade: "A"
-  },
-  {
-    name: "Annapoorana Medical College & Hospitals",
-    region: "Tamil Nadu",
-    city: "Veerapandi, Salem",
-    courses: "Medical education and Allied Health Sciences including Critical Care, Radiography, Operation Theatre Technology, Medical Laboratory Technology and other programmes.",
-    grade: "Not verified"
-  },
-  {
-    name: "Vinayaka Mission's Kirupananda Variyar Medical College",
-    region: "Tamil Nadu",
-    city: "Salem",
-    courses: "Medical undergraduate and postgraduate programmes, subject to current approvals.",
-    grade: "Not verified"
-  },
-  {
-    name: "Vinayaka Mission's Sankarachariyar Dental College",
-    region: "Tamil Nadu",
-    city: "Salem",
-    courses: "Dental undergraduate and postgraduate programmes, subject to current approvals.",
-    grade: "Not verified"
-  },
-  {
-    name: "Vinayaka Mission's College of Physiotherapy",
-    region: "Tamil Nadu",
-    city: "Salem",
-    courses: "Physiotherapy undergraduate and postgraduate programmes, subject to current approvals.",
-    grade: "Not verified"
-  },
-  {
-    name: "Vinayaka Missions Aviation Academy",
-    region: "Tamil Nadu",
-    city: "Salem",
-    courses: "Aviation-related academic and training programmes. Confirm current programme availability.",
-    grade: "Not verified"
-  }
-
-];
-
-// ============================================
-// COLLEGE DIRECTORY: EXPAND / COLLAPSE
-// ============================================
-
-const directoryToggle = document.getElementById("directoryToggle");
-const directoryPanel = document.getElementById("directoryPanel");
-const toggleIcon = document.getElementById("toggleIcon");
-
-directoryToggle.addEventListener("click", () => {
-  const isOpen = !directoryPanel.hidden;
-
-  directoryPanel.hidden = isOpen;
-  directoryToggle.setAttribute("aria-expanded", String(!isOpen));
-  toggleIcon.textContent = isOpen ? "+" : "−";
-});
-
-// ============================================
-// SEARCH AND FILTER
-// ============================================
-
-const collegeSearch = document.getElementById("collegeSearch");
-const stateFilter = document.getElementById("stateFilter");
-const collegeList = document.getElementById("collegeList");
-const directoryCount = document.getElementById("directoryCount");
-
-function displayColleges() {
-  const searchTerm = collegeSearch.value.toLowerCase().trim();
-  const selectedRegion = stateFilter.value;
-
-  const filteredColleges = colleges.filter(college => {
-    const matchesRegion =
-      selectedRegion === "all" || college.region === selectedRegion;
-
-    const searchableText =
-      `${college.name} ${college.city} ${college.region} ${college.courses}`
-        .toLowerCase();
-
-    const matchesSearch = searchableText.includes(searchTerm);
-
-    return matchesRegion && matchesSearch;
-  });
-
-  directoryCount.textContent =
-    `${filteredColleges.length} college(s) found`;
-
-  collegeList.innerHTML = "";
-
-  if (filteredColleges.length === 0) {
-    collegeList.innerHTML = `
-      <div class="no-results">
-        No colleges found. Try another search.
-      </div>
-    `;
-    return;
-  }
-
-  const regions = [
-    "Andhra Pradesh",
-    "Telangana",
-    "Karnataka",
-    "Tamil Nadu"
-  ];
-
-  regions.forEach(region => {
-    const regionColleges = filteredColleges.filter(
-      college => college.region === region
-    );
-
-    if (regionColleges.length === 0) return;
-
-    const regionSection = document.createElement("section");
-
-    const regionTitle = document.createElement("h3");
-    regionTitle.className = "region-heading";
-    regionTitle.textContent = region;
-
-    const collegeGrid = document.createElement("div");
-    collegeGrid.className = "college-grid";
-
-    regionColleges.forEach(college => {
-      const card = document.createElement("article");
-      card.className = "college-card";
-
-      card.innerHTML = `
-        <h3>${escapeHTML(college.name)}</h3>
-
-        <p class="college-location">
-          ${escapeHTML(college.city)}, ${escapeHTML(college.region)}
-        </p>
-
-        <div class="college-label">Courses Available</div>
-        <p class="college-courses">
-          ${escapeHTML(college.courses)}
-        </p>
-
-        <div class="college-label">NAAC Grade</div>
-        <span class="college-grade">
-          ${escapeHTML(college.grade)}
-        </span>
-      `;
-
-      collegeGrid.appendChild(card);
-    });
-
-    regionSection.appendChild(regionTitle);
-    regionSection.appendChild(collegeGrid);
-    collegeList.appendChild(regionSection);
-  });
+:root {
+  --background: #f7f4ed;
+  --cream: #eee9df;
+  --card: #fcfaf6;
+  --text: #292820;
+  --muted: #777368;
+  --border: #ded8cc;
+  --navy: #172a4a;
+  --accent: #8b7460;
 }
 
-// Escape user and data text before inserting into HTML.
-function escapeHTML(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-collegeSearch.addEventListener("input", displayColleges);
-stateFilter.addEventListener("change", displayColleges);
+html {
+  scroll-behavior: smooth;
+}
 
-displayColleges();
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.7;
+}
 
-// ============================================
-// WHATSAPP ENQUIRY FORM
-// ============================================
+a {
+  text-decoration: none;
+  color: inherit;
+}
 
-const enquiryForm = document.getElementById("enquiryForm");
+.navbar {
+  width: 100%;
+  padding: 18px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+}
 
-enquiryForm.addEventListener("submit", function(event) {
-  event.preventDefault();
+.brand,
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 
-  const name = document.getElementById("studentName").value.trim();
-  const phone = document.getElementById("studentPhone").value.trim();
-  const course = document.getElementById("studentCourse").value;
-  const state = document.getElementById("studentState").value;
-  const message = document.getElementById("studentMessage").value.trim();
+.brand img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
 
-  const whatsappMessage =
-    `Hello MV Admissions & Careers Hub,
+.brand-name {
+  display: block;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.2;
+}
 
-I would like to enquire about admissions.
+.brand-subtitle {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
 
-Student Name: ${name}
-Phone Number: ${phone}
-Interested Course: ${course}
-Preferred State: ${state}
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
 
-Message: ${message}
+.navbar nav a {
+  font-size: 13px;
+  color: var(--muted);
+  transition: color 0.2s;
+}
 
-Please provide admission guidance.`;
+.navbar nav a:hover {
+  color: var(--text);
+}
 
-  const encodedMessage = encodeURIComponent(whatsappMessage);
+.nav-cta {
+  border: 1px solid var(--navy);
+  color: var(--navy);
+  padding: 9px 18px;
+  font-size: 13px;
+  border-radius: 3px;
+}
 
-  const whatsappURL =
-    `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+.hero {
+  padding: 105px 7% 75px;
+  min-height: 600px;
+  background: var(--background);
+}
 
-  window.open(whatsappURL, "_blank");
-});
+.hero-content {
+  max-width: 850px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+
+.hero h1,
+.section-heading h2,
+.guidance-inner h2,
+.contact-info h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 6vw, 76px);
+  letter-spacing: -1px;
+}
+
+.hero h1 span {
+  color: var(--accent);
+}
+
+.hero-description {
+  margin-top: 25px;
+  max-width: 540px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+.primary-btn,
+.secondary-btn {
+  display: inline-block;
+  padding: 13px 22px;
+  font-size: 13px;
+  border-radius: 3px;
+  border: 1px solid var(--navy);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.primary-btn {
+  background: var(--navy);
+  color: #fff;
+}
+
+.primary-btn:hover {
+  background: #263b5c;
+}
+
+.secondary-btn {
+  color: var(--navy);
+  background: transparent;
+}
+
+.secondary-btn:hover {
+  background: var(--cream);
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 50px;
+  margin-top: 65px;
+  padding-top: 25px;
+  border-top: 1px solid var(--border);
+}
+
+.hero-stats div {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-stats strong {
+  font-size: 20px;
+  color: var(--navy);
+}
+
+.hero-stats span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.section {
+  padding: 90px 7%;
+}
+
+.section-heading {
+  max-width: 750px;
+  margin-bottom: 45px;
+}
+
+.section-heading h2,
+.contact-info h2,
+.guidance-inner h2 {
+  font-size: clamp(32px, 4vw, 48px);
+}
+
+.section-heading > p:not(.eyebrow) {
+  color: var(--muted);
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.about-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  background: var(--cream);
+}
+
+.about-content {
+  max-width: 600px;
+}
+
+.about-content p {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.about-highlight {
+  padding: 22px;
+  border-left: 2px solid var(--accent);
+  margin-top: 25px;
+  background: rgba(255,255,255,0.35);
+}
+
+.about-highlight span {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.about-highlight h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  margin-top: 5px;
+}
+
+.courses-section {
+  background: var(--background);
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.course-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 28px;
+  min-height: 190px;
+  transition: transform 0.2s;
+}
+
+.course-card:hover {
+  transform: translateY(-4px);
+}
+
+.course-number {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.course-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  margin: 12px 0;
+}
+
+.course-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.guidance-section {
+  background: var(--navy);
+  color: #fff;
+  padding: 80px 7%;
+}
+
+.guidance-inner {
+  max-width: 700px;
+}
+
+.guidance-inner .eyebrow {
+  color: #d6c6b4;
+}
+
+.guidance-inner p:not(.eyebrow) {
+  color: #d6d9df;
+  margin: 20px 0 28px;
+  font-size: 14px;
+}
+
+.guidance-inner .primary-btn {
+  background: var(--background);
+  color: var(--navy);
+  border-color: var(--background);
+}
+
+.directory-section {
+  background: var(--cream);
+}
+
+.directory-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 25px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.directory-toggle #toggleIcon {
+  font-size: 25px;
+  color: var(--accent);
+}
+
+.directory-panel {
+  padding-top: 25px;
+}
+
+.directory-controls {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.directory-controls input,
+.directory-controls select {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  border-radius: 3px;
+}
+
+.directory-count {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.region-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  margin: 30px 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.college-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.college-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 22px;
+  border-radius: 3px;
+}
+
+.college-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.college-location {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.college-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  font-weight: 700;
+  margin-top: 14px;
+  margin-bottom: 5px;
+}
+
+.college-courses {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.college-grade {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  background: var(--cream);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.no-results {
+  padding: 25px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.directory-bottom {
+  margin-top: 45px;
+  padding: 35px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.directory-bottom h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+}
+
+.directory-bottom p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 12px 0 22px;
+}
+
+.contact-section {
+  background: var(--background);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+}
+
+.contact-info > p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 20px 0 35px;
+}
+
+.contact-detail {
+  display: flex;
+  flex-direction: column;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-detail span {
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.contact-detail strong,
+.contact-detail a {
+  font-size: 14px;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.enquiry-form {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 32px;
+}
+
+.enquiry-form h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  margin-bottom: 22px;
+}
+
+.enquiry-form label {
+  display: block;
+  font-size: 12px;
+  margin: 14px 0 6px;
+}
+
+.enquiry-form input,
+.enquiry-form select,
+.enquiry-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text);
+  border-radius: 3px;
+}
+
+.enquiry-form textarea {
+  resize: vertical;
+}
+
+.form-submit {
+  width: 100%;
+  margin-top: 22px;
+}
+
+.footer {
+  background: var(--cream);
+  padding: 30px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  border-top: 1px solid var(--border);
+}
+
+.footer-brand img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+}
+
+.footer-brand div {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-brand strong {
+  font-size: 13px;
+  color: var(--navy);
+}
+
+.footer-brand span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.footer > p {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .navbar nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .about-section,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .course-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 15px 5%;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
+  .navbar nav {
+    gap: 12px;
+  }
+
+  .navbar nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 70px 5% 50px;
+    min-height: auto;
+  }
+
+  .hero-stats {
+    gap: 25px;
+  }
+
+  .section {
+    padding: 65px 5%;
+  }
+
+  .course-grid,
+  .college-grid,
+  .directory-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .guidance-section {
+    padding: 60px 5%;
+  }
+
+  .enquiry-form {
+    padding: 22px;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px 5%;
+  }
+}
+/* =========================================
+   WEBSITE LAYOUT FIXES
+   Add this at the END of style.css
+========================================= */
+
+/* Prevent header navigation from overlapping */
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 24px;
+  padding: 20px 6%;
+  position: relative;
+  z-index: 10;
+}
+
+.brand {
+  flex-shrink: 0;
+}
+
+.navbar nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 24px;
+  flex: 1;
+}
+
+.navbar nav a {
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.nav-cta {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Improve hero readability */
+.hero {
+  min-height: 560px;
+  padding: 90px 7% 75px;
+  background-color: var(--background);
+  color: var(--navy);
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 850px;
+}
+
+.hero h1 {
+  color: var(--navy);
+  overflow-wrap: break-word;
+}
+
+.hero h1 span {
+  color: #80634d;
+}
+
+.hero-description {
+  color: #5d5a52;
+  line-height: 1.8;
+}
+
+/* Better spacing and alignment for sections */
+.section {
+  padding: 90px 7%;
+  scroll-margin-top: 25px;
+}
+
+.section-heading {
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  color: var(--navy);
+  overflow-wrap: break-word;
+}
+
+.section-heading > p:not(.eyebrow) {
+  color: #625e55;
+  line-height: 1.8;
+}
+
+/* About section */
+.about-section {
+  align-items: start;
+  gap: 50px;
+}
+
+.about-content {
+  width: 100%;
+  max-width: 700px;
+}
+
+.about-content p {
+  line-height: 1.85;
+  color: #625e55;
+}
+
+/* Course cards */
+.course-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.course-card {
+  height: 100%;
+  min-height: 210px;
+  padding: 28px;
+}
+
+.course-card h3 {
+  color: var(--navy);
+  overflow-wrap: break-word;
+}
+
+.course-card p {
+  color: #625e55;
+  line-height: 1.8;
+}
+
+/* Guidance section */
+.guidance-section {
+  padding: 85px 7%;
+}
+
+.guidance-inner {
+  max-width: 850px;
+}
+
+.guidance-inner h2 {
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.guidance-inner p:not(.eyebrow) {
+  line-height: 1.8;
+}
+
+/* Directory section */
+.directory-section {
+  padding-top: 90px;
+  padding-bottom: 90px;
+}
+
+.directory-toggle {
+  display: flex;
+  width: 100%;
+  min-height: 64px;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  padding: 20px 25px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.directory-toggle:hover {
+  background: #f4eee4;
+}
+
+/* Ensure hidden directory stays hidden */
+.directory-panel[hidden] {
+  display: none !important;
+}
+
+.directory-panel:not([hidden]) {
+  display: block;
+}
+
+.directory-controls {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 18px;
+  margin: 25px 0;
+}
+
+.college-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.college-card {
+  min-width: 0;
+  height: 100%;
+}
+
+.college-card h3,
+.college-courses {
+  overflow-wrap: anywhere;
+  line-height: 1.75;
+}
+
+.region-heading {
+  color: var(--navy);
+  margin-top: 40px;
+}
+
+/* Contact section */
+.contact-grid {
+  align-items: start;
+  gap: 55px;
+}
+
+.contact-info h2 {
+  color: var(--navy);
+}
+
+.enquiry-form {
+  width: 100%;
+  min-width: 0;
+  border-radius: 4px;
+}
+
+.enquiry-form input,
+.enquiry-form select,
+.enquiry-form textarea {
+  display: block;
+  min-height: 48px;
+  line-height: 1.5;
+}
+
+/* Footer */
+.footer {
+  flex-wrap: wrap;
+  padding: 30px 6%;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .navbar {
+    justify-content: center;
+  }
+
+  .navbar nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .nav-cta {
+    display: inline-block;
+  }
+
+  .about-section,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .navbar {
+    padding: 15px 5%;
+    gap: 15px;
+  }
+
+  .brand img {
+    width: 45px;
+    height: 45px;
+  }
+
+  .brand-name {
+    font-size: 14px;
+  }
+
+  .brand-subtitle {
+    font-size: 11px;
+  }
+
+  .navbar nav {
+    gap: 10px 15px;
+  }
+
+  .navbar nav a {
+    font-size: 12px;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
+  .hero {
+    padding: 65px 5% 50px;
+    min-height: auto;
+  }
+
+  .hero h1 {
+    font-size: clamp(34px, 9vw, 48px);
+    line-height: 1.18;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .hero-stats {
+    gap: 22px;
+  }
+
+  .section {
+    padding: 60px 5%;
+  }
+
+  .section-heading h2,
+  .contact-info h2,
+  .guidance-inner h2 {
+    font-size: clamp(30px, 8vw, 40px);
+  }
+
+  .course-grid,
+  .college-grid,
+  .directory-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .course-card {
+    min-height: auto;
+  }
+
+  .guidance-section {
+    padding: 60px 5%;
+  }
+
+  .directory-toggle {
+    padding: 17px;
+    font-size: 13px;
+  }
+
+  .college-card {
+    padding: 18px;
+  }
+
+  .directory-bottom {
+    padding: 25px 18px;
+  }
+
+  .enquiry-form {
+    padding: 22px;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px 5%;
+  }
+}
