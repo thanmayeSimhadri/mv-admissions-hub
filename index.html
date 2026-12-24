@@ -1,1 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MV Admissions &amp; Careers Hub</title>
+<meta name="description" content="Personalised admission guidance for colleges and courses in Andhra Pradesh, Telangana, Karnataka and Tamil Nadu.">
+<link rel="icon" type="image/png" href="assets/mv-favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="brand" href="#home"><img src="assets/zerocampus.jpg" alt="MV Admissions logo"><span><strong>MV Admissions</strong><small>&amp; Careers Hub</small></span></a>
+    <button type="button" class="hamburger" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
+    <div class="menu" id="navMenu">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#courses">Courses</a><a href="#colleges">Colleges</a><a href="#contact">Contact</a>
+      <a class="btn" href="#contact">Enquire Now</a>
+    </div>
+  </nav>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="wrap">
+    <p class="eyebrow">YOUR FUTURE, OUR GUIDANCE</p>
+    <h1>The right college.<br>The right course.<br>The right direction.</h1>
+    <p class="lead">Simplifying admissions and helping students make confident decisions about their academic future.</p>
+    <div class="actions"><a class="btn light" href="#contact">Get Admission Guidance</a><a class="btn ghost" href="#colleges" data-open-directory>Explore Colleges</a></div>
+    <dl class="stats">
+      <div><dt>100+</dt><dd>Admissions Guided</dd></div>
+      <div><dt>Since 2024</dt><dd>Student Support</dd></div>
+      <div><dt>4 States</dt><dd>Admission Guidance</dd></div>
+    </dl>
+  </div>
+</section>
 
+<section class="section wrap split" id="about">
+  <div>
+    <h2>Guidance that makes your next step clearer.</h2>
+    <p>MV Admissions &amp; Careers Hub is an admission guidance service dedicated to helping students find suitable colleges and courses according to their interests, academic background and career goals.</p>
+    <p>From exploring institutions to understanding admission options, we support students throughout their admission journey with personalised guidance.</p>
+    <p class="services">College shortlisting, course selection, admission options, application, scholarship, fee and hostel guidance, and admission procedures.</p>
+  </div>
+  <figure>
+    <img src="assets/students-campus.png" alt="Students on campus" loading="lazy">
+    <figcaption><span>Our Approach</span><strong>Understand. Guide. Support.</strong></figcaption>
+  </figure>
+</section>
+
+<section class="section tint" id="courses">
+  <div class="wrap">
+    <h2>Explore your possibilities.</h2>
+    <p>Admission guidance across a range of academic programmes.</p>
+    <div class="courses">
+      <article><h3>MBA</h3><p>Management and business administration programmes.</p></article>
+      <article><h3>MBBS</h3><p>Medical education and admission guidance.</p></article>
+      <article><h3>B.Tech</h3><p>Engineering programmes and specialisations.</p></article>
+      <article><h3>BBA</h3><p>Business and management undergraduate courses.</p></article>
+      <article><h3>B.Tech Food Science</h3><p>Food science, technology and related programmes.</p></article>
+      <article><h3>Other Degrees</h3><p>Guidance for other undergraduate and postgraduate courses.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="guidance">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">PERSONALISED GUIDANCE</p>
+      <h2>Not sure where to begin?</h2>
+      <p>Share your preferred course and academic details. We can help you explore suitable admission options.</p>
+      <a class="btn light" href="#contact">Talk to Us</a>
+    </div>
+    <figure><img src="assets/university-library.jpg" alt="University library" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="section wrap" id="colleges">
+  <h2>Explore colleges.</h2>
+  <p>Browse institutions by region, search by college name or course, and view the listed NAAC grade.</p>
+  <button type="button" class="btn" id="directoryToggle" aria-expanded="false" aria-controls="directoryPanel">Explore College Directory <span id="toggleIcon" aria-hidden="true">+</span></button>
+  <div id="directoryPanel" hidden>
+    <div class="controls">
+      <label>Search<input type="search" id="collegeSearch" placeholder="College, city, region or course"></label>
+      <label>Region<select id="stateFilter"><option value="all">All Regions</option><option>Andhra Pradesh</option><option>Telangana</option><option>Karnataka</option><option>Tamil Nadu</option></select></label>
+    </div>
+    <p id="directoryCount" aria-live="polite"></p>
+    <div id="collegeList"></div>
+    <div class="unlisted">
+      <h3>Looking for a college not listed here?</h3>
+      <p>We can also provide admission guidance for other colleges and courses.</p>
+      <a class="btn" href="#contact">Request Guidance</a>
+    </div>
+  </div>
+</section>
+
+<section class="section tint" id="contact">
+  <div class="wrap split top">
+    <div>
+      <p class="eyebrow">GET IN TOUCH</p>
+      <h2>Let’s plan your next step.</h2>
+      <p>Have questions about admissions? Reach out to us for guidance.</p>
+      <address>
+        <p><b>Contact Person</b>M V Tejesh Chowdary</p>
+        <p><b>WhatsApp</b><a href="https://wa.me/919392953223" target="_blank" rel="noopener">+91 93929 53223</a></p>
+        <p><b>Email</b><a href="mailto:mv.admissionshub@gmail.com">mv.admissionshub@gmail.com</a></p>
+        <p><b>Office</b>Mangamuru, Prakasam District, Andhra Pradesh 523225, India</p>
+      </address>
+    </div>
+    <form id="enquiryForm" novalidate>
+      <label>Student Name *<input id="studentName" autocomplete="name" required></label>
+      <label>Phone Number *<input type="tel" id="studentPhone" autocomplete="tel" required></label>
+      <label>Interested Course *<select id="studentCourse" required><option value="">Select a course</option><option>MBA</option><option>MBBS</option><option>B.Tech</option><option>BBA</option><option>B.Tech Food Science</option><option>Other Degree</option></select></label>
+      <label>Preferred State *<select id="studentState" required><option value="">Select a state</option><option>Andhra Pradesh</option><option>Telangana</option><option>Karnataka</option><option>Tamil Nadu</option><option>Any State</option></select></label>
+      <label>Message (optional)<textarea id="studentMessage" rows="4"></textarea></label>
+      <p id="formError" role="alert"></p>
+      <button type="submit" class="btn">Send Enquiry on WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div class="brand"><img src="assets/zerocampus.jpg" alt="MV Admissions logo"><span><strong>MV Admissions &amp; Careers Hub</strong><small>Guiding students towards their future.</small></span></div>
+    <p>Mangamuru, Prakasam District, Andhra Pradesh 523225, India<br>WhatsApp: <a href="https://wa.me/919392953223" target="_blank" rel="noopener">+91 93929 53223</a></p>
+    <p>© 2026 MV Admissions &amp; Careers Hub.<br>All rights reserved.</p>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
