@@ -1,1 +1,90 @@
-
+:root{--bg:#faf6ee;--cream:#f0e9dc;--card:#fffdf9;--text:#292d32;--muted:#666b70;--border:#ded5c7;--navy:#172a4a;--accent:#8b7460;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:16px/1.7 'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-wrap:break-word}
+[hidden]{display:none!important}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,strong,dt{font-family:'Playfair Display',Georgia,serif;font-weight:600;line-height:1.2}
+h1{font-size:clamp(2.2rem,6vw,4.6rem)}
+h2{font-size:clamp(1.8rem,3.8vw,2.8rem);color:var(--navy);margin-bottom:18px}
+h3{font-size:1.25rem;color:var(--navy)}
+p{margin-bottom:14px}
+.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+.section{padding-block:96px}
+.tint{background:var(--cream)}
+.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.18em;color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn{display:inline-block;padding:13px 24px;background:var(--navy);color:var(--white);border:1px solid var(--navy);border-radius:3px;font:700 .9rem 'DM Sans',sans-serif;text-align:center;text-decoration:none;cursor:pointer;transition:.25s}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--white)}
+.light{background:var(--bg);color:var(--navy);border-color:var(--bg)}
+.ghost{background:transparent;border-color:var(--white)}
+.header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:78px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:48px;height:48px;object-fit:contain;border-radius:3px}
+.brand strong,.brand small{display:block}
+.brand small{color:var(--accent);font-size:.8rem}
+.menu{display:flex;align-items:center;gap:28px}
+.menu a:not(.btn){text-decoration:none;font-weight:500;border-bottom:1px solid transparent}
+.menu a:not(.btn):hover{border-color:var(--accent)}
+.hamburger{display:none;background:none;border:0;padding:10px;cursor:pointer}
+.hamburger span{display:block;width:24px;height:2px;margin:5px;background:var(--navy);transition:.25s}
+.hamburger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger[aria-expanded=true] span:nth-child(2){opacity:0}
+.hamburger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.hero{color:var(--white);background:linear-gradient(90deg,rgba(12,24,46,.92),rgba(23,42,74,.55)),url('assets/hero-campus.jpg') center/cover,var(--navy);padding-top:110px}
+.hero .eyebrow{color:var(--cream)}
+.hero h1{margin-block:14px 24px}
+.lead{max-width:520px;font-size:1.1rem}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:80px;border-top:1px solid rgba(255,255,255,.35)}
+.stats div{padding:24px 12px 30px 0}
+.stats dt{font-size:clamp(1.3rem,3vw,2rem)}
+.stats dd{font-size:.85rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.top{align-items:start}
+.services{border-left:2px solid var(--accent);padding-left:18px;color:var(--muted)}
+figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
+figcaption{position:relative;width:85%;margin:-36px 0 0 auto;padding:22px 26px;background:var(--card);border:1px solid var(--border)}
+figcaption span{display:block;color:var(--accent);font-weight:700}
+figcaption strong{font-size:1.35rem;color:var(--navy)}
+figure.missing img{display:none}
+figure.missing figcaption{margin:0;width:100%}
+.courses,.college-grid{display:grid;gap:20px}
+.courses{grid-template-columns:repeat(3,1fr);margin-top:30px}
+.courses article,.college-card{background:var(--card);border:1px solid var(--border);border-radius:3px;padding:28px;transition:border-color .25s,transform .25s}
+.courses article{border-top:3px solid var(--navy)}
+.courses article:hover,.college-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.courses p,.college-location{color:var(--muted)}
+.courses p{margin:10px 0 0}
+.guidance{background:var(--navy);color:var(--white);padding-block:80px}
+.guidance h2{color:var(--white)}
+.guidance .btn{margin-top:14px}
+.controls{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-block:32px 16px}
+label{display:block;font-weight:700;font-size:.85rem}
+input,select,textarea{display:block;width:100%;margin-top:6px;padding:13px;font:400 1rem 'DM Sans',sans-serif;color:var(--text);background:var(--white);border:1px solid var(--border);border-radius:3px}
+.region-heading{font-size:1.7rem;margin:40px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--accent)}
+.college-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.college-label{font-size:.8rem;font-weight:700;color:var(--accent);margin-top:14px}
+.college-grade{display:inline-block;padding:2px 14px;background:var(--cream);border:1px solid var(--border);font-weight:700;color:var(--navy)}
+.no-results,.unlisted{text-align:center;padding:36px 20px;border:1px dashed var(--accent);margin-top:32px}
+form{background:var(--card);border:1px solid var(--border);padding:32px;display:grid;gap:18px}
+address{font-style:normal;margin-top:28px}
+address p{padding-block:12px;border-top:1px solid var(--border);margin:0}
+address b{display:block;font-size:.8rem;color:var(--accent)}
+#formError{color:#9b2c2c;margin:0}
+footer{padding-block:48px;border-top:1px solid var(--border);font-size:.9rem}
+.foot{display:grid;grid-template-columns:1.3fr 1.2fr 1fr;gap:28px;align-items:center}
+@media(max-width:1000px){
+.hamburger{display:block}
+.menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:16px;padding:22px 20px;background:var(--card);border-bottom:1px solid var(--border);max-height:calc(100vh - 80px);overflow-y:auto}
+.menu.open{display:flex}
+.split{gap:36px}
+.courses{grid-template-columns:repeat(2,1fr)}
+.foot{grid-template-columns:1fr}
+}
+@media(max-width:768px){.split,.college-grid,.controls{grid-template-columns:minmax(0,1fr)}.section{padding-block:64px}}
+@media(max-width:600px){.courses{grid-template-columns:1fr}.btn{width:100%}.hero{padding-top:64px}.stats{grid-template-columns:1fr;margin-top:44px}.stats div{padding-block:14px}form{padding:20px}}
+@media(max-width:380px){.wrap{width:calc(100% - 28px)}.brand strong{font-size:.95rem}.courses article,.college-card{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
