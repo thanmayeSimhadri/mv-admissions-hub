@@ -54,6 +54,7 @@ figure.missing figcaption{margin:0;width:100%}
 .courses,.college-grid{display:grid;gap:20px}
 .courses{grid-template-columns:repeat(3,1fr);margin-top:30px}
 .courses article,.college-card{background:var(--card);border:1px solid var(--border);border-radius:3px;padding:28px;transition:border-color .25s,transform .25s}
+.courses article:last-child{grid-column:1/-1}
 .courses article{border-top:3px solid var(--navy)}
 .courses article:hover,.college-card:hover{border-color:var(--accent);transform:translateY(-3px)}
 .courses p,.college-location{color:var(--muted)}
@@ -67,7 +68,6 @@ input,select,textarea{display:block;width:100%;margin-top:6px;padding:13px;font:
 .region-heading{font-size:1.7rem;margin:40px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--accent)}
 .college-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .college-label{font-size:.8rem;font-weight:700;color:var(--accent);margin-top:14px}
-.college-grade{display:inline-block;padding:2px 14px;background:var(--cream);border:1px solid var(--border);font-weight:700;color:var(--navy)}
 .no-results,.unlisted{text-align:center;padding:36px 20px;border:1px dashed var(--accent);margin-top:32px}
 form{background:var(--card);border:1px solid var(--border);padding:32px;display:grid;gap:18px}
 address{font-style:normal;margin-top:28px}
